@@ -1,0 +1,21 @@
+<!-- Tabela dinâmica preenchida via JS — Janeiro/2022 -->
+<table id="tabela-dados" class="tabela-dados">
+  <thead><tr><th>Item</th><th>Categoria</th><th>Valor</th></tr></thead>
+  <tbody></tbody>
+</table>
+<style>
+  .tabela-dados { width:100%; border-collapse:collapse; }
+  .tabela-dados th, .tabela-dados td { padding:8px 12px; border-bottom:1px solid #e5e7eb; text-align:left; }
+  .tabela-dados th { font-size:.8rem; text-transform:uppercase; color:#6b7280; }
+</style>
+<script>
+  function renderizarTabela(linhas) {
+    const corpo = document.querySelector("#tabela-dados tbody");
+    corpo.innerHTML = "";
+    linhas.forEach((linha) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${linha.item}</td><td>${linha.categoria}</td><td>${linha.valor}</td>`;
+      corpo.appendChild(tr);
+    });
+  }
+</script>
