@@ -1,0 +1,25 @@
+<!-- Modal de confirmação — Janeiro/2022 -->
+<div id="modal-confirmacao" class="modal-overlay" hidden>
+  <div class="modal-box">
+    <p id="modal-confirmacao-texto">Tem certeza que deseja continuar?</p>
+    <div class="modal-box__acoes">
+      <button id="modal-cancelar">Cancelar</button>
+      <button id="modal-confirmar" class="modal-box__confirmar">Confirmar</button>
+    </div>
+  </div>
+</div>
+<style>
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; }
+  .modal-box { background:#fff; border-radius:12px; padding:20px; max-width:320px; }
+  .modal-box__acoes { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  .modal-box__confirmar { background:#dc2626; color:#fff; border:none; border-radius:8px; padding:8px 14px; }
+</style>
+<script>
+  function abrirModalConfirmacao(texto, aoConfirmar) {
+    const modal = document.getElementById("modal-confirmacao");
+    document.getElementById("modal-confirmacao-texto").textContent = texto;
+    modal.hidden = false;
+    document.getElementById("modal-cancelar").onclick = () => (modal.hidden = true);
+    document.getElementById("modal-confirmar").onclick = () => { modal.hidden = true; aoConfirmar(); };
+  }
+</script>
