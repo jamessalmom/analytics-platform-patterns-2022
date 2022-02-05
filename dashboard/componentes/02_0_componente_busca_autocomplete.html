@@ -1,0 +1,24 @@
+<!-- Busca com autocomplete — Fevereiro/2022 -->
+<div class="autocomplete">
+  <input type="text" id="autocomplete-input" placeholder="Buscar cliente..." />
+  <ul id="autocomplete-lista" class="autocomplete__lista" hidden></ul>
+</div>
+<style>
+  .autocomplete { position:relative; width:260px; }
+  .autocomplete input { width:100%; padding:8px 10px; border:1px solid #d1d5db; border-radius:8px; }
+  .autocomplete__lista { position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #e5e7eb; border-radius:8px; margin:4px 0 0; padding:4px; list-style:none; max-height:180px; overflow:auto; }
+  .autocomplete__lista li { padding:6px 8px; cursor:pointer; border-radius:6px; }
+  .autocomplete__lista li:hover { background:#f3f4f6; }
+</style>
+<script>
+  function renderizarSugestoes(sugestoes) {
+    const lista = document.getElementById("autocomplete-lista");
+    lista.innerHTML = "";
+    lista.hidden = sugestoes.length === 0;
+    sugestoes.forEach((texto) => {
+      const li = document.createElement("li");
+      li.textContent = texto;
+      lista.appendChild(li);
+    });
+  }
+</script>
