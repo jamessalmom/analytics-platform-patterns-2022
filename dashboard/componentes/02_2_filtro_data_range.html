@@ -1,0 +1,18 @@
+<!-- Filtro de intervalo de datas — Fevereiro/2022 -->
+<div class="filtro-data">
+  <label>De <input type="date" id="filtro-data-inicio" /></label>
+  <label>Até <input type="date" id="filtro-data-fim" /></label>
+  <button id="filtro-data-aplicar">Aplicar</button>
+</div>
+<style>
+  .filtro-data { display:flex; gap:12px; align-items:end; }
+  .filtro-data label { display:flex; flex-direction:column; font-size:.8rem; color:#374151; gap:4px; }
+  .filtro-data button { background:#2563eb; color:#fff; border:none; border-radius:8px; padding:8px 14px; cursor:pointer; }
+</style>
+<script>
+  document.getElementById("filtro-data-aplicar").addEventListener("click", () => {
+    const inicio = document.getElementById("filtro-data-inicio").value;
+    const fim = document.getElementById("filtro-data-fim").value;
+    window.dispatchEvent(new CustomEvent("filtro-data-alterado", { detail: { inicio, fim } }));
+  });
+</script>
