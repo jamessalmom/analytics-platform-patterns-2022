@@ -1,0 +1,14 @@
+<!-- Gráfico de linha (Chart.js) — Março/2022 -->
+<canvas id="grafico-linha" height="120"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  const ctxLinha = document.getElementById("grafico-linha").getContext("2d");
+  new Chart(ctxLinha, {
+    type: "line",
+    data: {
+      labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+      datasets: [{ label: "Vendas 2022", data: [12, 19, 14, 22, 18, 25], borderColor: "#2563eb", tension: 0.3 }],
+    },
+    options: { responsive: true, plugins: { legend: { display: true } } },
+  });
+</script>
