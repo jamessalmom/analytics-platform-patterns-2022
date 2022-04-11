@@ -1,0 +1,18 @@
+<!-- Paginação (UI) — Abril/2022 -->
+<div class="paginacao" id="paginacao">
+  <button id="pag-anterior">Anterior</button>
+  <span id="pag-info">Página 1 de 1</span>
+  <button id="pag-proxima">Próxima</button>
+</div>
+<style>
+  .paginacao { display:flex; align-items:center; gap:12px; font-size:.85rem; }
+  .paginacao button { border:1px solid #d1d5db; background:#fff; border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .paginacao button:disabled { opacity:.5; cursor:not-allowed; }
+</style>
+<script>
+  function atualizarPaginacao(paginaAtual, totalPaginas) {
+    document.getElementById("pag-info").textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+    document.getElementById("pag-anterior").disabled = paginaAtual <= 1;
+    document.getElementById("pag-proxima").disabled = paginaAtual >= totalPaginas;
+  }
+</script>
