@@ -1,0 +1,22 @@
+<!-- Card KPI — Junho/2022 -->
+<div class="kpi-card">
+  <span class="kpi-card__label">Vendas do mês</span>
+  <strong class="kpi-card__valor" id="kpi-valor">R$ 0,00</strong>
+  <span class="kpi-card__variacao kpi-card__variacao--positiva" id="kpi-variacao">+0%</span>
+</div>
+<style>
+  .kpi-card { background:#fff; border-radius:12px; padding:16px 20px; box-shadow:0 1px 3px rgba(0,0,0,.1); display:flex; flex-direction:column; gap:4px; }
+  .kpi-card__label { font-size:.85rem; color:#6b7280; }
+  .kpi-card__valor { font-size:1.6rem; color:#111827; }
+  .kpi-card__variacao--positiva { color:#16a34a; font-size:.8rem; }
+  .kpi-card__variacao--negativa { color:#dc2626; font-size:.8rem; }
+</style>
+<script>
+  function atualizarKpi(valor, variacaoPct) {
+    document.getElementById("kpi-valor").textContent =
+      valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const el = document.getElementById("kpi-variacao");
+    el.textContent = (variacaoPct >= 0 ? "+" : "") + variacaoPct.toFixed(1) + "%";
+    el.className = "kpi-card__variacao " + (variacaoPct >= 0 ? "kpi-card__variacao--positiva" : "kpi-card__variacao--negativa");
+  }
+</script>
