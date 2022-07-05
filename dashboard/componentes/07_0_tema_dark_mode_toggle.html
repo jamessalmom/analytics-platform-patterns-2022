@@ -1,0 +1,13 @@
+<!-- Toggle de tema escuro — Julho/2022 -->
+<button id="toggle-tema" class="toggle-tema" aria-label="Alternar tema">🌙</button>
+<style>
+  .toggle-tema { border:none; background:transparent; font-size:1.2rem; cursor:pointer; }
+  body.tema-escuro { background:#0f172a; color:#e2e8f0; }
+</style>
+<script>
+  document.getElementById("toggle-tema").addEventListener("click", () => {
+    document.body.classList.toggle("tema-escuro");
+    const escuro = document.body.classList.contains("tema-escuro");
+    localStorage.setItem("tema-escuro", escuro ? "1" : "0");
+  });
+</script>
