@@ -1,0 +1,16 @@
+<!-- Tabela com exportação para CSV — Julho/2022 -->
+<button id="exportar-csv">Exportar CSV</button>
+<script>
+  function exportarTabelaParaCsv(idTabela, nomeArquivo = "dados.csv") {
+    const tabela = document.getElementById(idTabela);
+    const linhas = Array.from(tabela.querySelectorAll("tr")).map((tr) =>
+      Array.from(tr.querySelectorAll("th, td")).map((celula) => `"${celula.textContent.trim()}"`).join(",")
+    );
+    const blob = new Blob([linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = nomeArquivo;
+    link.click();
+  }
+  document.getElementById("exportar-csv").addEventListener("click", () => exportarTabelaParaCsv("tabela-dados"));
+</script>
