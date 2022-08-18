@@ -1,0 +1,21 @@
+<!-- Área de upload drag-and-drop — Agosto/2022 -->
+<div id="area-upload" class="area-upload">
+  <p>Arraste um arquivo aqui ou clique para selecionar</p>
+  <input type="file" id="input-arquivo" hidden />
+</div>
+<style>
+  .area-upload { border:2px dashed #d1d5db; border-radius:12px; padding:30px; text-align:center; cursor:pointer; color:#6b7280; }
+  .area-upload--ativo { border-color:#2563eb; background:#eff6ff; }
+</style>
+<script>
+  const areaUpload = document.getElementById("area-upload");
+  const inputArquivo = document.getElementById("input-arquivo");
+  areaUpload.addEventListener("click", () => inputArquivo.click());
+  areaUpload.addEventListener("dragover", (e) => { e.preventDefault(); areaUpload.classList.add("area-upload--ativo"); });
+  areaUpload.addEventListener("dragleave", () => areaUpload.classList.remove("area-upload--ativo"));
+  areaUpload.addEventListener("drop", (e) => {
+    e.preventDefault();
+    areaUpload.classList.remove("area-upload--ativo");
+    inputArquivo.files = e.dataTransfer.files;
+  });
+</script>
