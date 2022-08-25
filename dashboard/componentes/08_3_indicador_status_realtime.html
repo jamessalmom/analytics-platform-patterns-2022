@@ -1,0 +1,18 @@
+<!-- Indicador de status em tempo real — Agosto/2022 -->
+<div class="status-indicador">
+  <span class="status-indicador__ponto status-indicador__ponto--online" id="status-ponto"></span>
+  <span id="status-texto">Conectado</span>
+</div>
+<style>
+  .status-indicador { display:flex; align-items:center; gap:6px; font-size:.85rem; }
+  .status-indicador__ponto { width:8px; height:8px; border-radius:50%; }
+  .status-indicador__ponto--online { background:#16a34a; }
+  .status-indicador__ponto--offline { background:#dc2626; }
+</style>
+<script>
+  function atualizarStatus(online) {
+    const ponto = document.getElementById("status-ponto");
+    ponto.className = "status-indicador__ponto " + (online ? "status-indicador__ponto--online" : "status-indicador__ponto--offline");
+    document.getElementById("status-texto").textContent = online ? "Conectado" : "Desconectado";
+  }
+</script>
