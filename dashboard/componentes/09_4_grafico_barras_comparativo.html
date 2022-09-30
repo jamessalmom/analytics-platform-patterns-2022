@@ -1,0 +1,17 @@
+<!-- Gráfico de barras comparativo (Chart.js) — Setembro/2022 -->
+<canvas id="grafico-barras" height="140"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  const ctxBarras = document.getElementById("grafico-barras").getContext("2d");
+  new Chart(ctxBarras, {
+    type: "bar",
+    data: {
+      labels: ["Andaime", "Forma", "Escoramento"],
+      datasets: [
+        { label: "2022", data: [45, 30, 25], backgroundColor: "#2563eb" },
+        { label: "2021", data: [38, 32, 20], backgroundColor: "#93c5fd" },
+      ],
+    },
+    options: { responsive: true },
+  });
+</script>
