@@ -1,0 +1,21 @@
+<!-- Toast de notificação — Outubro/2022 -->
+<div id="toast-container" class="toast-container"></div>
+<style>
+  .toast-container { position:fixed; bottom:16px; right:16px; display:flex; flex-direction:column; gap:8px; }
+  .toast { background:#111827; color:#fff; padding:10px 16px; border-radius:8px; font-size:.85rem; opacity:0; transition:opacity .2s; }
+  .toast--visivel { opacity:1; }
+</style>
+<script>
+  function mostrarToast(mensagem, duracaoMs = 3000) {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = mensagem;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add("toast--visivel"));
+    setTimeout(() => {
+      toast.classList.remove("toast--visivel");
+      setTimeout(() => toast.remove(), 200);
+    }, duracaoMs);
+  }
+</script>
