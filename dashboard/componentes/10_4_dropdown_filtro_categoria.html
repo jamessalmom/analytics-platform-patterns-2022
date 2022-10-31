@@ -1,0 +1,15 @@
+<!-- Dropdown de filtro por categoria — Outubro/2022 -->
+<select id="filtro-categoria" class="filtro-categoria">
+  <option value="">Todas as categorias</option>
+  <option value="andaime">Andaime</option>
+  <option value="forma">Forma</option>
+  <option value="escoramento">Escoramento</option>
+</select>
+<style>
+  .filtro-categoria { padding:8px 12px; border-radius:8px; border:1px solid #d1d5db; font-size:.9rem; }
+</style>
+<script>
+  document.getElementById("filtro-categoria").addEventListener("change", (evento) => {
+    window.dispatchEvent(new CustomEvent("categoria-alterada", { detail: evento.target.value }));
+  });
+</script>
