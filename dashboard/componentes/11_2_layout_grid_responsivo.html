@@ -1,0 +1,10 @@
+<!-- Layout em grid responsivo para cards — Novembro/2022 -->
+<div class="grid-dashboard">
+  <div class="grid-dashboard__item">Card 1</div>
+  <div class="grid-dashboard__item">Card 2</div>
+  <div class="grid-dashboard__item">Card 3</div>
+</div>
+<style>
+  .grid-dashboard { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  .grid-dashboard__item { background:#fff; border-radius:12px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+</style>
