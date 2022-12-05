@@ -1,0 +1,14 @@
+<!-- Gráfico de pizza (Chart.js) — Dezembro/2022 -->
+<canvas id="grafico-pizza" height="160"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  const ctxPizza = document.getElementById("grafico-pizza").getContext("2d");
+  new Chart(ctxPizza, {
+    type: "doughnut",
+    data: {
+      labels: ["Andaime", "Forma", "Escoramento"],
+      datasets: [{ data: [45, 30, 25], backgroundColor: ["#2563eb", "#16a34a", "#f59e0b"] }],
+    },
+    options: { responsive: true },
+  });
+</script>
