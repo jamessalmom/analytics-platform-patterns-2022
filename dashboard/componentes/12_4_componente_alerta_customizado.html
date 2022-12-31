@@ -1,0 +1,23 @@
+<!-- Alerta customizado (sucesso/erro/aviso) — Dezembro/2022 -->
+<div id="alerta" class="alerta alerta--info" hidden>
+  <span id="alerta-texto"></span>
+  <button id="alerta-fechar" aria-label="Fechar">×</button>
+</div>
+<style>
+  .alerta { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:8px; font-size:.85rem; }
+  .alerta--info { background:#eff6ff; color:#1d4ed8; }
+  .alerta--sucesso { background:#f0fdf4; color:#15803d; }
+  .alerta--erro { background:#fef2f2; color:#b91c1c; }
+  .alerta button { background:none; border:none; font-size:1rem; cursor:pointer; color:inherit; }
+</style>
+<script>
+  function mostrarAlerta(texto, tipo = "info") {
+    const alerta = document.getElementById("alerta");
+    alerta.className = "alerta alerta--" + tipo;
+    document.getElementById("alerta-texto").textContent = texto;
+    alerta.hidden = false;
+  }
+  document.getElementById("alerta-fechar").addEventListener("click", () => {
+    document.getElementById("alerta").hidden = true;
+  });
+</script>
