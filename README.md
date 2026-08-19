@@ -1,21 +1,47 @@
-# Projeto 2022 — pandas, flask e dashboard
+# Analytics Platform Patterns | 2022
 
-Repositório de teste (dados artificiais) para validar integração com GitHub.
-Cobre o ano de 2022: a cada mês foram adicionados 5 métodos pandas,
-5 rotas/métodos Flask e 5 elementos de dashboard (HTML/CSS/JS), cada um
-com seu próprio commit em um dia diferente do mês.
+A practical collection of data preparation, Flask backend, and dashboard patterns built around Pandas and business-oriented analytics workflows.
 
-## Estrutura
+This repository preserves the 2022 development history of the project. It is organized as a compact study of how a commercial analytics platform can evolve from reusable data utilities into backend routes and interface components.
 
-```
-pandas_utils/      -> métodos de tratamento de dados com pandas + regex
-flask_app/routes/  -> rotas e utilitários Flask
-dashboard/componentes/ -> elementos de UI (HTML com CSS/JS embutidos)
-```
+## What is included
 
-## Requisitos
+The repository is divided into three complementary areas:
 
-```
+| Area | Scope |
+|---|---|
+| `pandas_utils/` | Data transformation utilities for cleaning, normalization, validation, aggregation, outlier detection, and text processing. |
+| `flask_app/` | Backend routes and application patterns for uploads, filtering, pagination, authentication, webhooks, and API concerns. |
+| `dashboard/` | Reusable interface components for KPIs, tables, charts, filters, feedback states, and responsive layouts. |
+
+The examples use synthetic data so that the repository can be studied and executed without exposing business information. The focus is on separation of concerns, explicit transformations, and incremental delivery.
+
+## Engineering themes
+
+The code explores practical patterns that appear frequently in internal systems and analytics products, including:
+
+- transforming semi-structured data into analysis-ready tables;
+- keeping business rules isolated in small, reusable functions;
+- designing Flask routes with clear responsibilities;
+- handling validation, authentication, uploads, and error responses;
+- connecting server-side data aggregation to dashboard components;
+- creating interfaces that remain understandable as features grow.
+
+## Requirements
+
+The examples require Python, Pandas, and Flask:
+
+```text
 pandas>=2.0
 flask>=3.0
 ```
+
+Install the dependencies with:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Notes on the repository history
+
+The commit history is intentionally preserved as part of the project. It documents the incremental construction of the data, backend, and interface layers rather than presenting the result as a single final snapshot.
