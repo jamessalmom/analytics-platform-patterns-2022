@@ -1,8 +1,8 @@
-# Analytics Platform Patterns | 2022
+# Analytics Platform Patterns
 
 A practical collection of data preparation, Flask backend, and dashboard patterns built around Pandas and business-oriented analytics workflows.
 
-This repository preserves the 2022 development history of the project. It is organized as a compact study of how a commercial analytics platform can evolve from reusable data utilities into backend routes and interface components.
+This repository is organized as a compact study of how a commercial analytics platform can evolve from reusable data utilities into backend routes and interface components.
 
 ## What is included
 
